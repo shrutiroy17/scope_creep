@@ -1,36 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+Scope Creep Analyzer (SCA)
 
-## Getting Started
+##  Overview
 
-First, run the development server:
+Scope Creep Analyzer (SCA) is a **decision-support web application** designed to analyze and control scope changes in software projects.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+It helps project teams evaluate the **impact of change requests** on:
+
+*  Cost
+*  Schedule
+*  Risk
+*  Dependencies (including hidden “Ghost Scope”)
+
+The system ensures **data-driven decision-making** before approving changes, preventing uncontrolled scope creep.
+
+---
+
+##  Problem Statement
+
+In real-world projects:
+
+* Scope changes are added informally
+* Impact analysis is done manually
+* Hidden dependencies are often ignored
+* Decisions rely on intuition instead of data
+
+This leads to:
+
+* Budget overruns
+* Missed deadlines
+* Increased technical debt
+* Client dissatisfaction
+
+SCA solves this by providing **automated impact and risk analysis**.
+
+---
+
+##  Key Features
+
+###  Authentication & Roles
+
+* Role-based access:
+
+  * Project Manager (Full Access)
+  * Developer (Read-only)
+  * Tester (Read-only)
+
+###  Project Baseline Upload
+
+* Upload structured project baseline (modules + dependencies)
+* Version-controlled baseline snapshots
+
+###  Change Request System
+
+* Submit structured change requests with:
+
+  * Title & description
+  * Affected module
+  * Estimated cost & time
+  * Priority inputs
+
+###  Dependency Analysis
+
+* Uses graph traversal (DFS/BFS)
+* Identifies:
+
+  * Direct dependencies
+  * Indirect dependencies
+
+###  Ghost Scope Detection
+
+* NLP-based detection of hidden/unmentioned work
+* Identifies additional impacted modules automatically
+
+###  Impact Analysis Engine
+
+Calculates:
+
+* Cost increase (%)
+* Schedule delay (days)
+* Risk level (Low / Medium / High)
+
+###  Dashboard & Visualization
+
+* Graphs for cost, delay, risk
+* Tables for impacted modules
+
+###  Approval Workflow
+
+* Draft → Submitted → Under Analysis → Review → Accepted / Rejected
+
+###  Change Log & Version Tracking
+
+* Track all change requests
+* Compare with baseline versions
+
+---
+
+##  System Architecture
+
+```
+Frontend (Next.js Dashboard)
+        ↓
+API Routes (Node.js Orchestrator)
+        ↓
+Impact Engine (Business Logic)
+        ↓
+Python NLP Service (Ghost Scope Detection)
+        ↓
+PostgreSQL Database
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Frontend
 
-## Learn More
+* Next.js
+* Tailwind CSS
 
-To learn more about Next.js, take a look at the following resources:
+### Backend
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* Node.js (API Routes)
+* FastAPI (Python for NLP)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Database
 
-## Deploy on Vercel
+* PostgreSQL (Prisma / Drizzle ORM)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Other Tools
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* Git & GitHub
+* VS Code
+* REST APIs
+
+---
+
+
+This project is developed as part of **Software Engineering & Project Management (21CSC303J)**.
